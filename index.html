@@ -3,107 +3,532 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>TanyaPoigar - SMAN 1 Poigar</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto&display=swap" rel="stylesheet">
+  <title>TanyaPoigar • SMAN 1 Poigar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Roboto', sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
-    header { background: #003366; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { font-family: 'Poppins', sans-serif; font-size: 1.5rem; }
-    nav a { color: white; margin-left: 1.5rem; text-decoration: none; }
-    .hero { text-align: center; padding: 4rem 1rem; background: linear-gradient(135deg, #003366, #0055aa); color: white; }
-    .hero h2 { font-size: 2rem; margin-bottom: 1rem; font-family: 'Poppins'; }
-    .btn { display: inline-block; padding: 0.8rem 1.5rem; margin: 0.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; }
-    .btn.primary { background: #FFD700; color: #003366; }
-    .btn.secondary { background: transparent; color: white; border: 2px solid white; }
-    .feed-container { max-width: 800px; margin: 3rem auto; padding: 1rem; }
-    .question-item { background: white; padding: 1.2rem; margin-bottom: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-    .reply-form { margin-top: 1rem; }
-    .reply-form textarea { width: 100%; padding: 0.6rem; border: 1px solid #ccc; border-radius: 8px; height: 60px; }
-    .reply-form button { margin-top: 0.5rem; font-size: 0.9rem; }
-    footer { text-align: center; padding: 2rem; background: #003366; color: white; margin-top: 3rem; }
+    :root {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #222;
+      --text-secondary: #666;
+      --primary: #003366;
+      --accent: #FFD700;
+      --border: #e0e0e0;
+      --shadow: rgba(0, 0, 0, 0.08);
+      --btn-hover: #004a8f;
+    }
+
+    .dark {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --text: #f0f0f0;
+      --text-secondary: #aaa;
+      --border: #333;
+      --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.3s, color 0.3s;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    header h1::before {
+      content: "💬";
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-left: 1rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 5rem 1rem 4rem;
+      background: linear-gradient(135deg, var(--primary), #0055aa);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      bottom: -50px;
+      right: -50px;
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.8rem;
+      margin: 0.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px var(--shadow);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Features */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 3rem 1rem;
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.8rem;
+      width: 280px;
+      text-align: center;
+      box-shadow: 0 6px 20px var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card .icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.7rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Feed */
+    .feed-container {
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    .question-item {
+      background: var(--card);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .question-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .sender {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0.5rem 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .actions a {
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 500;
+    }
+
+    .reply-form {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .reply-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text);
+      resize: vertical;
+      height: 70px;
+      font-family: inherit;
+    }
+
+    .reply-form button {
+      margin-top: 0.7rem;
+      padding: 0.6rem 1.2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .reply-form button:hover {
+      background: var(--btn-hover);
+    }
+
+    .replies {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(0, 51, 102, 0.05);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+    }
+
+    .replies p {
+      margin: 0.5rem 0;
+      color: var(--text);
+    }
+
+    .replies strong {
+      color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Toggle */
+    .theme-toggle {
+      cursor: pointer;
+      font-size: 1.3rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+      }
+      nav {
+        margin-top: 0.5rem;
+      }
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      .card {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
 
+  <!-- Header -->
   <header>
-    <h1>💬 TanyaPoigar</h1>
-    <nav>
-      <a href="#beranda">Beranda</a>
-      <a href="#kirim">Kirim</a>
-      <a href="#feed">Feed</a>
-    </nav>
+    <h1>TanyaPoigar</h1>
+    <div>
+      <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+      <nav>
+        <a href="#" class="active" onclick="showPage('beranda')">Beranda</a>
+        <a href="#" onclick="showPage('feed')">Feed</a>
+      </nav>
+    </div>
   </header>
 
+  <!-- Beranda -->
   <section id="beranda" class="hero">
-    <h2>Sampaikan Apa Saja Secara Anonim</h2>
-    <p>Tempat aman siswa SMAN 1 Poigar saling bertanya, berbagi, dan mendukung satu sama lain.</p>
-    <a href="#feed" class="btn primary">Lihat Pertanyaan</a>
-    <a href="#kirim" class="btn secondary">Kirim Pertanyaan</a>
+    <h2>Hei, Poigar!</h2>
+    <p>Kamu bebas bertanya, curhat, atau menyemangati teman — tanpa takut di-judge. 100% anonim & aman.</p>
+    <a href="#" class="btn primary" onclick="showPage('feed')">Lihat Pertanyaan</a>
+    <a href="#" class="btn secondary" onclick="showPage('feed')">Ajukan Pertanyaan</a>
   </section>
 
-  <div class="feed-container">
-    <h2 style="text-align:center;">Pertanyaan Terbaru</h2>
-
-    <div class="question-item" id="q1">
-      <p><strong>Anonim (X IPA 2)</strong><br>"Gimana caranya fokus belajar pas HP selalu ganggu?"</p>
-      <div style="font-size:0.9rem; color:#666; margin:0.5rem 0;">🕒 2 jam lalu | ❤️ 15</div>
-      <a href="#" onclick="toggleReply('r1')">💬 Balas</a>
-      <div id="r1" class="reply-form" style="display:none; margin-top:1rem;">
-        <textarea placeholder="Tulis balasanmu..."></textarea>
-        <button onclick="addReply('r1', 'q1')">Kirim</button>
-      </div>
-      <div class="replies" id="replies-q1"></div>
+  <!-- Fitur -->
+  <div class="features">
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h3>Anonim Total</h3>
+      <p>Tidak ada yang tahu siapa kamu. Bicara apa adanya.</p>
     </div>
-
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h3>Termoderasi</h3>
+      <p>Admin filter konten negatif. Aman untuk semua.</p>
+    </div>
+    <div class="card">
+      <div class="icon">❤️</div>
+      <h3>Saling Dukung</h3>
+      <p>Beri semangat, bukan bully. Kita satu keluarga.</p>
+    </div>
   </div>
 
+  <!-- Feed -->
+  <div id="feed" style="display:none;">
+    <div class="feed-container">
+      <h2 class="section-title">💬 Curhat & Tanya Teman</h2>
+
+      <!-- Pertanyaan 1 -->
+      <div class="question-item">
+        <p class="question-text">
+          <span class="sender">Anonim (X IPA 2)</span><br>
+          "Aku sering minder karena nilai jelek. Apa aku bodoh?"
+        </p>
+        <div class="meta">🕒 3 jam lalu | ❤️ 24</div>
+        <div class="actions">
+          <a href="#" onclick="toggleReply('reply1')">
+            💬 Balas
+          </a>
+        </div>
+        <div id="reply1" class="reply-form" style="display:none;">
+          <textarea placeholder="Tulis dukunganmu..."></textarea>
+          <button onclick="addReply('reply1', 'q1')">Kirim</button>
+        </div>
+        <div class="replies" id="replies-q1"></div>
+      </div>
+
+      <!-- Pertanyaan 2 -->
+      <div class="question-item">
+        <p class="question-text">
+          <span class="sender">Anonim</span><br>
+          "Ada yang bisa bantu belajar Fisika besok ulangan?"
+        </p>
+        <div class="meta">🕒 1 hari lalu | ❤️ 12</div>
+        <div class="actions">
+          <a href="#" onclick="toggleReply('reply2')">
+            💬 Balas
+          </a>
+        </div>
+        <div id="reply2" class="reply-form" style="display:none;">
+          <textarea placeholder="Tulis balasan..."></textarea>
+          <button onclick="addReply('reply2', 'q2')">Kirim</button>
+        </div>
+        <div class="replies" id="replies-q2"></div>
+      </div>
+
+      <p style="text-align:center; margin-top:2rem; color:var(--text-secondary);">
+        Ingin bertanya?<br>
+        <a href="#" onclick="showPage('feed')" style="color:var(--primary);">Klik di sini</a> untuk mulai.
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
   <footer>
-    <p>&copy; 2025 TanyaPoigar | SMAN 1 Poigar</p>
+    <p>© 2025 TanyaPoigar • SMAN 1 Poigar • Dikelola oleh OSIS & Guru BK</p>
+    <p><a href="mailto:bk@sman1poigar.sch.id">Kontak Admin</a></p>
   </footer>
 
+  <!-- JavaScript -->
   <script>
-    function toggleReply(id) {
-      document.getElementById(id).style.display = document.getElementById(id).style.display === 'none' ? 'block' : 'none';
-    }
-    function addReply(formId, qId) {
-      const txt = document.querySelector(`#${formId} textarea`).value;
-      if (!txt) return alert("Balasan tidak boleh kosong!");
-      const el = document.getElementById(`replies-${qId}`);
-      const p = document.createElement('p');
-      p.innerHTML = `<strong>Anonim:</strong> ${txt}`;
-      el.appendChild(p);
-      document.querySelector(`#${formId} textarea`).value = '';
-      document.getElementById(formId).style.display = 'none';
-    }
-    // Muat balasan dari localStorage
-    window.onload = () => {
-      const saved = JSON.parse(localStorage.getItem('replies') || '{}');
-      Object.keys(saved).forEach(qId => {
-        const el = document.getElementById(`replies-${qId}`);
-        if (el) saved[qId].forEach(txt => {
-          const p = document.createElement('p');
-          p.innerHTML = `<strong>Anonim:</strong> ${txt}`;
-          el.appendChild(p);
-        });
+    function showPage(page) {
+      document.querySelectorAll('#beranda, #feed').forEach(el => {
+        el.style.display = 'none';
       });
-    };
-    // Simpan saat ada balasan baru
-    window.addReply = (formId, qId) => {
-      const txt = document.querySelector(`#${formId} textarea`).value;
+      if (page === 'beranda') {
+        document.getElementById('beranda').style.display = 'block';
+        document.querySelector('nav a:nth-child(1)').classList.add('active');
+        document.querySelector('nav a:nth-child(2)').classList.remove('active');
+      } else {
+        document.getElementById('feed').style.display = 'block';
+        document.querySelector('nav a:nth-child(1)').classList.remove('active');
+        document.querySelector('nav a:nth-child(2)').classList.add('active');
+      }
+    }
+
+    function toggleReply(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function addReply(formId, qId) {
+      const txt = document.querySelector(`#${formId} textarea`).value.trim();
       if (!txt) return alert("Balasan tidak boleh kosong!");
-      const el = document.getElementById(`replies-${qId}`);
+      const repliesEl = document.getElementById(`replies-${qId}`);
       const p = document.createElement('p');
       p.innerHTML = `<strong>Anonim:</strong> ${txt}`;
-      el.appendChild(p);
+      repliesEl.appendChild(p);
+
       // Simpan ke localStorage
-      const saved = JSON.parse(localStorage.getItem('replies') || '{}');
+      const saved = JSON.parse(localStorage.getItem('tanyapoigar_replies') || '{}');
       if (!saved[qId]) saved[qId] = [];
       saved[qId].push(txt);
-      localStorage.setItem('replies', JSON.stringify(saved));
+      localStorage.setItem('tanyapoigar_replies', JSON.stringify(saved));
+
+      // Reset form
       document.querySelector(`#${formId} textarea`).value = '';
       document.getElementById(formId).style.display = 'none';
+    }
+
+    // Muat balasan saat halaman dibuka
+    window.onload = () => {
+      const saved = JSON.parse(localStorage.getItem('tanyapoigar_replies') || '{}');
+      Object.keys(saved).forEach(qId => {
+        const el = document.getElementById(`replies-${qId}`);
+        if (el) {
+          saved[qId].forEach(txt => {
+            const p = document.createElement('p');
+            p.innerHTML = `<strong>Anonim:</strong> ${txt}`;
+            el.appendChild(p);
+          });
+        }
+      });
     };
+
+    // Ganti tema
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    // Muat tema dari localStorage
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') document.body.classList.add('dark');
   </script>
 
 </body>
