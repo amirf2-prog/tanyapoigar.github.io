@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TanyaPoigar - SMAN 1 Poigar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+    header { background: #003366; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-family: 'Poppins', sans-serif; font-size: 1.5rem; }
+    nav a { color: white; margin-left: 1.5rem; text-decoration: none; }
+    .hero { text-align: center; padding: 4rem 1rem; background: linear-gradient(135deg, #003366, #0055aa); color: white; }
+    .hero h2 { font-size: 2rem; margin-bottom: 1rem; font-family: 'Poppins'; }
+    .btn { display: inline-block; padding: 0.8rem 1.5rem; margin: 0.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; }
+    .btn.primary { background: #FFD700; color: #003366; }
+    .btn.secondary { background: transparent; color: white; border: 2px solid white; }
+    .feed-container { max-width: 800px; margin: 3rem auto; padding: 1rem; }
+    .question-item { background: white; padding: 1.2rem; margin-bottom: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .reply-form { margin-top: 1rem; }
+    .reply-form textarea { width: 100%; padding: 0.6rem; border: 1px solid #ccc; border-radius: 8px; height: 60px; }
+    .reply-form button { margin-top: 0.5rem; font-size: 0.9rem; }
+    footer { text-align: center; padding: 2rem; background: #003366; color: white; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💬 TanyaPoigar</h1>
+    <nav>
+      <a href="#beranda">Beranda</a>
+      <a href="#kirim">Kirim</a>
+      <a href="#feed">Feed</a>
+    </nav>
+  </header>
+
+  <section id="beranda" class="hero">
+    <h2>Sampaikan Apa Saja Secara Anonim</h2>
+    <p>Tempat aman siswa SMAN 1 Poigar saling bertanya, berbagi, dan mendukung satu sama lain.</p>
+    <a href="#feed" class="btn primary">Lihat Pertanyaan</a>
+    <a href="#kirim" class="btn secondary">Kirim Pertanyaan</a>
+  </section>
+
+  <div class="feed-container">
+    <h2 style="text-align:center;">Pertanyaan Terbaru</h2>
+
+    <div class="question-item" id="q1">
+      <p><strong>Anonim (X IPA 2)</strong><br>"Gimana caranya fokus belajar pas HP selalu ganggu?"</p>
+      <div style="font-size:0.9rem; color:#666; margin:0.5rem 0;">🕒 2 jam lalu | ❤️ 15</div>
+      <a href="#" onclick="toggleReply('r1')">💬 Balas</a>
+      <div id="r1" class="reply-form" style="display:none; margin-top:1rem;">
+        <textarea placeholder="Tulis balasanmu..."></textarea>
+        <button onclick="addReply('r1', 'q1')">Kirim</button>
+      </div>
+      <div class="replies" id="replies-q1"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 TanyaPoigar | SMAN 1 Poigar</p>
+  </footer>
+
+  <script>
+    function toggleReply(id) {
+      document.getElementById(id).style.display = document.getElementById(id).style.display === 'none' ? 'block' : 'none';
+    }
+    function addReply(formId, qId) {
+      const txt = document.querySelector(`#${formId} textarea`).value;
+      if (!txt) return alert("Balasan tidak boleh kosong!");
+      const el = document.getElementById(`replies-${qId}`);
+      const p = document.createElement('p');
+      p.innerHTML = `<strong>Anonim:</strong> ${txt}`;
+      el.appendChild(p);
+      document.querySelector(`#${formId} textarea`).value = '';
+      document.getElementById(formId).style.display = 'none';
+    }
+    // Muat balasan dari localStorage
+    window.onload = () => {
+      const saved = JSON.parse(localStorage.getItem('replies') || '{}');
+      Object.keys(saved).forEach(qId => {
+        const el = document.getElementById(`replies-${qId}`);
+        if (el) saved[qId].forEach(txt => {
+          const p = document.createElement('p');
+          p.innerHTML = `<strong>Anonim:</strong> ${txt}`;
+          el.appendChild(p);
+        });
+      });
+    };
+    // Simpan saat ada balasan baru
+    window.addReply = (formId, qId) => {
+      const txt = document.querySelector(`#${formId} textarea`).value;
+      if (!txt) return alert("Balasan tidak boleh kosong!");
+      const el = document.getElementById(`replies-${qId}`);
+      const p = document.createElement('p');
+      p.innerHTML = `<strong>Anonim:</strong> ${txt}`;
+      el.appendChild(p);
+      // Simpan ke localStorage
+      const saved = JSON.parse(localStorage.getItem('replies') || '{}');
+      if (!saved[qId]) saved[qId] = [];
+      saved[qId].push(txt);
+      localStorage.setItem('replies', JSON.stringify(saved));
+      document.querySelector(`#${formId} textarea`).value = '';
+      document.getElementById(formId).style.display = 'none';
+    };
+  </script>
+
+</body>
+</html>
